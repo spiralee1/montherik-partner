@@ -1,0 +1,61 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# VEILLE DE LA BASE — empêche la mise en pause pour inactivité
+#
+# Supabase met un projet gratuit en pause après sept jours sans activité de
+# base. Ce travail pose une question à la base deux fois par semaine : c'est
+# de l'activité au sens de Supabase, et cela suffit.
+#
+# AUCUN SECRET À INSTALLER. La clé utilisée est la clé PUBLIÉE, celle qui se
+# trouve déjà dans le code des pages. La veille n'écrit rien et ne lit rien de
+# privé : elle demande une vitrine qui n'existe pas.
+# ═══════════════════════════════════════════════════════════════════════════
+name: Veille de la base
+
+on:
+  schedule:
+    # lundi et jeudi à 6 h UTC — deux fois par semaine, la pause demande 7 jours
+    - cron: '0 6 * * 1,4'
+  workflow_dispatch:        # et à la demande, depuis l'onglet Actions
+
+permissions:
+  contents: write           # pour noter la date du dernier passage
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Poser une question à la base
+        id: ping
+        run: node scripts/veiller-base.mjs
+
+      - name: Noter le passage
+        run: |
+          node --input-type=module -e "
+            import { writeFileSync, readFileSync, existsSync } from 'node:fs';
+            const f = 'veille/etat.json';
+            const ancien = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : { passages: [] };
+            ancien.passages = [new Date().toISOString(), ...(ancien.passages || [])].slice(0, 60);
+            ancien.dernierPassage = ancien.passages[0];
+            writeFileSync(f, JSON.stringify(ancien, null, 2) + '\n');
+          "
+
+      - name: Enregistrer la trace
+        run: |
+          git config user.email "veille@montherik.com"
+          git config user.name "Veille de la base"
+          git add veille/etat.json
+          git diff --staged --quiet || git commit -m "veille : base vivante le $(date -u +%Y-%m-%d)"
+          git push
+
+      # Sortir en rouge si la base est muette : une panne doit se voir, pas
+      # passer inaperçue dans un journal.
+      - name: Signaler si la base ne répond pas
+        if: failure()
+        run: |
+          echo "::error::La base n'a pas répondu. Vérifiez qu'elle n'est pas en pause : tableau de bord Supabase → Resume project."

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="ModEric Software">
+  <rect width="100" height="100" rx="22" fill="#FFFFFF"/>
+  <circle cx="50" cy="50" r="42" fill="none" stroke="#3FA0D8" stroke-width="5.4"
+          stroke-linecap="round" stroke-dasharray="246 28" transform="rotate(128 50 50)"/>
+  <text x="50" y="53" text-anchor="middle" dominant-baseline="central" fill="#0A3E58"
+        font-family="Georgia, 'Times New Roman', serif" font-size="46" font-style="italic">M</text>
+  <circle cx="50" cy="8" r="4.4" fill="#3FA0D8"/>
+</svg>
