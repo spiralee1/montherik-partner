@@ -185,16 +185,25 @@ export function rendreVitrine(V, { statique = false, apercu = false } = {}) {
     <p class="vit-code__dit">Le code de ce partenaire n’est pas encore disponible.</p>
   </section>`;
 
-  /* ═══ 3. LE TÉLÉCHARGEMENT ════════════════════════════════════════════ */
-  const telechargement = O.lienTelechargement ? `
-  <a class="vit-tele" href="${echapper(O.lienTelechargement)}" target="_blank" rel="noopener noreferrer">
+  /* ═══ 3. LE TÉLÉCHARGEMENT ════════════════════════════════════════════
+     LE BOUTON EXISTE TOUJOURS, ET IL EST LE MÊME PARTOUT.
+     Il mène à la fiche officielle de téléchargement : le visiteur y choisit sa
+     version, le fichier vient de Montherik Software, et le lien ne peut pas
+     mourir quand une version paraît — `versions.js` de la fiche s'en charge.
+
+     Si le partenaire a enregistré sa propre adresse de fichier, elle apparaît
+     EN SECOND, comme un fichier qu'il héberge lui-même : le bouton principal ne
+     change jamais de destination, et le visiteur garde le choix. */
+  const partenaireDifferent = O.lienTelechargement && O.lienTelechargement !== FICHE_TELECHARGEMENT;
+  const telechargement = `
+  <a class="vit-tele" href="${echapper(FICHE_TELECHARGEMENT)}" target="_blank" rel="noopener noreferrer">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 20h16"/></svg>
     Télécharger PharmaCaisse POS
-  </a>` : `
-  <div class="vit-tele vit-tele--attente" role="note">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 16.5v.5"/><circle cx="12" cy="12" r="9"/></svg>
-    Lien de téléchargement pas encore publié
-  </div>`;
+  </a>` + (partenaireDifferent ? `
+  <p class="vit-tele__bis">
+    Fichier proposé par ce partenaire :
+    <a href="${echapper(O.lienTelechargement)}" target="_blank" rel="noopener noreferrer">ouvrir son lien</a>
+  </p>` : '');
 
   /* ═══ 4. LES TARIFS ET LES ÉCONOMIES ═════════════════════════════════ */
   const ligneTarif = (libelle, standard, partenaire, economie) => `
@@ -509,6 +518,9 @@ export const STYLES_VITRINE = `
   }
   .vit-tele svg { width: 19px; height: 19px; flex: none; }
   .vit-tele:hover { filter: brightness(1.07); box-shadow: 0 14px 26px -16px rgba(11, 95, 118, 1); }
+  .vit-tele__bis { max-width: 620px; margin: -6px auto 0; text-align: center;
+    font-size: 12.6px; color: inherit; opacity: .78; }
+  .vit-tele__bis a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
   .vit-tele--attente {
     background: #DCEEF9; color: #3F6070; border: 1.5px dashed #A9D3EA;
     font-weight: 600; font-size: clamp(13px, 3.6vw, 14px); text-align: center; cursor: default;
