@@ -45,6 +45,9 @@ const dollars = (v) => {
   return n.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 };
 
+/** La fiche de téléchargement officielle — la seule adresse à connaître. */
+export const FICHE_TELECHARGEMENT = 'https://spiralee1.github.io/moderic-site/telecharger.html';
+
 const PRIX_DEFAUT = {
   standard: { mensuel: 19.99, annuel: 199.99 },
   partenaire: { mensuel: 14.99, annuel: 149.99 },
@@ -71,8 +74,13 @@ function lireOffres(V) {
     standard: std,
     partenaire: part,
     lancement,
+    /* LE LIEN NE DÉPEND PLUS D'UNE SAISIE.
+       La fiche officielle est le point d'entrée unique : le visiteur y choisit sa
+       version, et le fichier vient toujours de Montherik Software. Un partenaire
+       garde la main : s'il a saisi sa propre adresse, c'est la sienne qui
+       s'applique. Sinon, c'est la fiche — jamais un bouton mort. */
     lienTelechargement: /^https?:\/\//i.test(String(O.lienTelechargement ?? '').trim())
-      ? String(O.lienTelechargement).trim() : '',
+      ? String(O.lienTelechargement).trim() : FICHE_TELECHARGEMENT,
     siteMontherik: /^https?:\/\//i.test(String(O.siteMontherik ?? '').trim())
       ? String(O.siteMontherik).trim() : 'https://spiralee1.github.io/moderic-site/'
   };
