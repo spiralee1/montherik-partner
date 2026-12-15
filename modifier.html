@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Modifier ma vitrine — Montherik Partner</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  .bandeau-prive { background: #0f172a; color: #fff; font-size: .84rem; padding: 8px 0; }
+  .bandeau-prive .enveloppe { display: flex; gap: .5rem; align-items: center; }
+</style>
+  <meta property="og:url" content="https://spiralee1.github.io/montherik-partner/">
+</head>
+<body>
+
+<div class="bandeau-prive">
+  <div class="enveloppe">
+    <span>Lien privé de modification — ne le partagez pas.</span>
+  </div>
+</div>
+
+<header class="entete">
+  <div class="enveloppe">
+    <a class="marque-logo" href="index.html"><img class="marque-logo__sceau" src="marque/montherik.svg" alt="" width="26" height="26"> Montherik Partner</a>
+  </div>
+</header>
+
+<main class="enveloppe etroit" style="padding-bottom:26px">
+  <div class="squelette carte marge-haut-2" id="chargement">&nbsp;</div>
+  <div id="zone" class="cache"></div>
+</main>
+
+<script type="module">
+import { chargerPrivee, enregistrerPrivee, logoDe, toast, echapper, apercuActif } from './api-client.js';
+
+/* Le jeton vient de deux endroits, selon l'hébergement :
+   · `server.js`          → /modifier/<jeton>
+   · pages publiées       → modifier.html?lien=<jeton>
+     (une page fixe ne peut pas lire un segment d'adresse sans un fichier par
+     jeton ; la requête, elle, ne demande aucun fichier) */
+const token = decodeURIComponent(
+  new URLSearchParams(location.search).get('lien')
+  || (location.pathname.split('/modifier/')[1] || '').replace(/\/$/, '')
+);
+const $ = (s) => document.querySelector(s);
+
+let V = null;
+try {
+  const r = await chargerPrivee(token);
+  V = r.vitrine;
+} catch (e) {
+  $('#chargement').outerHTML = `
+    <div class="carte marge-haut-2 centre">
+      <h1 style="font-size:1.15rem">Ce lien de modification n’est pas valide</h1>
+      <p class="muet">Il a peut-être été copié de travers. Un lien privé ne se retrouve pas : s’il est
+      perdu, la vitrine reste en ligne mais ne peut plus être corrigée.</p>
+      <a class="bouton" href="index.html">Revenir à l’accueil</a>
+    </div>`;
+  throw e;
+}
+
+$('#chargement').remove();
+$('#zone').classList.remove('cache');
+
+$('#zone').innerHTML = `
+  <h1 class="marge-haut-2" style="font-size:1.35rem">Modifier « ${echapper(V.marque)} »</h1>
+  <p class="doux">Vos changements sont visibles immédiatement sur <a href="p/${echapper(V.slug)}" target="_blank" rel="noopener">votre vitrine</a>.</p>
+  ${apercuActif() ? `<div class="encart encart-alerte" style="margin-bottom:12px">Aperçu de démonstration : rien n’est réellement enregistré.</div>` : ''}
+
+  <form class="carte" id="form" novalidate>
+    <div class="champ">
+      <label for="marque">Nom de votre marque</label>
+      <input id="marque" value="${echapper(V.marque)}" required>
+    </div>
+    <div class="ligne">
+      <div class="champ">
+        <label for="representant">Votre nom</label>
+        <input id="representant" value="${echapper(V.representant)}" required>
+      </div>
+      <div class="champ">
+        <label for="pays">Pays</label>
+        <input id="pays" value="${echapper(V.pays)}" required>
+      </div>
+    </div>
+    <div class="champ">
+      <label for="nomAffiche">Nom affiché sur la vitrine <span class="pale">(facultatif)</span></label>
+      <input id="nomAffiche" maxlength="60" value="${echapper(V.nomAffiche || '')}" placeholder="Votre compte TikTok, ou votre nom">
+      <div class="aide">Vide, c’est le nom de marque qui s’affiche.</div>
+    </div>
+    <h3 class="marge-haut-2">Réseaux sociaux</h3>
+    ${['tiktok', 'facebook', 'instagram', 'youtube', 'site'].map((k) => `
+      <div class="champ">
+        <label for="r_${k}">${k === 'site' ? 'Site web' : k[0].toUpperCase() + k.slice(1)}</label>
+        <input id="r_${k}" data-reseau="${k}" value="${echapper((V.reseaux || {})[k] || '')}" placeholder="https://…">
+      </div>`).join('')}
+
+    <div class="champ marge-haut">
+      <label>Code partenaire <span class="doux">(non modifiable par vous)</span></label>
+      <div class="code-bloc"><div class="code-valeur" style="font-size:1.15rem">${echapper(V.code)}</div></div>
+      <div class="aide">Seul Montherik peut modifier ou désactiver un code.</div>
+    </div>
+
+    <button class="bouton bouton-large marge-haut" type="submit" id="btn">Enregistrer mes modifications</button>
+  </form>
+`;
+
+$('#form').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const btn = $('#btn');
+  btn.disabled = true;
+  btn.textContent = 'Enregistrement…';
+
+  try {
+    await enregistrerPrivee(token, {
+      marque: $('#marque').value.trim(),
+      representant: $('#representant').value.trim(),
+      pays: $('#pays').value.trim(),
+      nomAffiche: $('#nomAffiche').value.trim(),
+      reseaux: Object.fromEntries([...document.querySelectorAll('[data-reseau]')].map((i) => [i.dataset.reseau, i.value.trim()]))
+    });
+    toast('Modifications enregistrées.');
+  } catch (e) {
+    toast(e.corps?.message || e.message || 'L’enregistrement a échoué.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Enregistrer mes modifications';
+  }
+});
+</script>
+</body>
+</html>

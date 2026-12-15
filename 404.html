@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitrine partenaire — PharmaCaisse POS</title>
+<meta name="description" content="Vitrine d’un partenaire PharmaCaisse POS : son code partenaire, les tarifs partenaires et le lien de téléchargement de l’application.">
+<meta name="author" content="Montherik Software">
+<link rel="stylesheet" href="/montherik-partner/theme.css">
+<style id="styles-vitrine"></style>
+<style>
+  /* le fond de la vitrine : bleu très clair, sans motif qui gêne la lecture */
+  .vit-page {
+    min-height: 100dvh; background: #D6EBF7; /* repli si le rendu ne charge pas */
+    max-width: 100%; margin: 0 auto; padding-bottom: 0;
+  }
+  /* la vitrine est pensée pour le téléphone : sur un grand écran, on la garde
+     dans une colonne étroite, centrée, plutôt que de l'étirer. */
+  @media (min-width: 820px) {
+    .vit-page { max-width: 760px; }
+  }
+  .squelette { height: 84px; border-radius: 12px; background: linear-gradient(90deg,#dcebf4,#f2f9fd,#dcebf4); background-size: 200% 100%; animation: gl 1.1s infinite; margin: 18px; }
+  @keyframes gl { from { background-position: 200% 0 } to { background-position: -200% 0 } }
+  @media (prefers-reduced-motion: reduce) { .squelette { animation: none; } }
+</style>
+</head>
+<body>
+
+<main class="vit-page" id="page">
+  <div class="squelette" id="chargement" aria-hidden="true"></div>
+</main>
+
+
+
+<script type="module">
+import { chargerVitrine, copier, echapper, activerApercu, apercuActif } from '/montherik-partner/api-client.js';
+import { rendreVitrine, STYLES_VITRINE } from '/montherik-partner/rendu-vitrine.js';
+import { logoDe } from '/montherik-partner/logos.js';
+
+document.getElementById('styles-vitrine').textContent = STYLES_VITRINE;
+
+const $ = (s) => document.querySelector(s);
+/* L'adresse de la vitrine. Deux formes coexistent, et doivent coexister :
+   · servie par `server.js`            → /p/<slug>
+   · page fixe déposée sur un hébergeur → /p/<slug>/  (le fichier est index.html)
+   On lit donc le segment qui suit `/p/`, en retirant une éventuelle barre
+   finale, et on ignore un éventuel `index.html` explicite. */
+const slug = decodeURIComponent(
+  ((location.pathname.match(/\/p\/([^/]+)\/?$/) || [])[1] || '')
+);
+const slugIgnore = decodeURIComponent(
+  (location.pathname.split('/p/')[1] || '')
+    .replace(/\/(index\.html)?$/, '')
+    .replace(/\/$/, '')
+);
+
+/* Les logos officiels déposés dans /logos/ prennent le pas sur les dessins
+   intégrés : si le fichier existe il s'affiche, sinon on garde le SVG. */
+window.__logoDe = logoDe;
+
+let V = null;
+try {
+  const r = await chargerVitrine(slug);
+  V = r.vitrine;
+  if (r.demo) activerApercu();
+} catch (e) {
+  $('#chargement').outerHTML = `
+    <div class="vit-page" style="padding:32px 20px;text-align:center">
+      <h1 style="font-family:var(--voix,system-ui);font-size:1.25rem;margin:0 0 8px">Cette vitrine n’est pas disponible</h1>
+      <p style="margin:0;color:#4A6473">${echapper(e.corps?.message || 'Le lien est peut-être incomplet, ou la vitrine a été retirée.')}</p>
+    </div>`;
+  throw e;
+}
+
+const nomAffiche = V.nomAffiche || V.marque;
+document.title = `${nomAffiche} — partenaire PharmaCaisse POS`;
+
+$('#chargement').outerHTML = rendreVitrine(V, { apercu: apercuActif() });
+
+/* Le bouton de copie. Si le presse-papiers est refusé par le navigateur, on le
+   dit franchement plutôt que de laisser croire que le code est copié. */
+const bouton = $('#btn-copier');
+if (bouton) {
+  bouton.onclick = async () => {
+    const ok = await copier(bouton.dataset.code, 'Code copié.');
+    if (ok === false) {
+      bouton.textContent = 'Copie impossible : sélectionnez le code à la main';
+      return;
+    }
+    const avant = bouton.innerHTML;
+    bouton.classList.add('est-copie');
+    bouton.textContent = 'Code copié';
+    setTimeout(() => {
+      bouton.classList.remove('est-copie');
+      bouton.innerHTML = avant;
+    }, 2200);
+  };
+}
+</script>
+</body>
+</html>

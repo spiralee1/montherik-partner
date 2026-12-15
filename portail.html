@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mon portail — Montherik Partner</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  .choix { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:18px; }
+  .choix__carte { border:1.5px solid rgba(15,23,42,.14); border-radius:16px; padding:20px; display:flex; flex-direction:column; }
+  .choix__carte--fort { border-color:#0f172a; }
+  .choix__icone { width:42px; height:42px; border-radius:12px; background:#0f172a; color:#fff;
+    display:flex; align-items:center; justify-content:center; margin-bottom:10px; }
+  .choix__titre { font-weight:700; font-size:1.06rem; margin:0 0 5px; }
+  .choix__desc { font-size:.88rem; color:#5b6779; margin:0 0 14px; flex:1; }
+  .taille { font-size:.82rem; color:#5b6779; margin:8px 0 0; }
+</style>
+  <meta property="og:url" content="https://spiralee1.github.io/montherik-partner/">
+</head>
+<body>
+
+<header class="entete">
+  <div class="enveloppe">
+    <a class="marque-logo" href="index.html"><img class="marque-logo__sceau" src="marque/montherik.svg" alt="" width="26" height="26"> Montherik Partner</a>
+  </div>
+</header>
+
+<main class="enveloppe etroit" style="padding-bottom:30px">
+  <div class="marge-haut-2">
+    <div class="section__sur">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M8 21h8M12 18v3"/></svg>
+      Votre portail d’abonnements
+    </div>
+    <h1 class="section__titre" style="font-size:clamp(22px,5vw,30px)">Comment voulez-vous
+      <em>ouvrir votre espace&nbsp;?</em></h1>
+    <p class="corps marge-haut" id="intro">
+      Deux façons, un seul espace : générer les clés, suivre vos ventes, votre facture.
+      Ni compte ni mot de passe — ce lien est votre accès.
+    </p>
+  </div>
+
+  <div class="choix" id="choix">
+    <div class="choix__carte choix__carte--fort">
+      <div class="choix__icone">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+      </div>
+      <h2 class="choix__titre">Sur téléphone Android</h2>
+      <p class="choix__desc">L’application du portail, à installer une fois comme n’importe quelle
+        app. Votre espace reste ouvert sur cet appareil.</p>
+      <a class="bouton bouton--plein bouton--large" id="telecharger" style="width:100%"
+         href="https://github.com/kisalu-service/pharmacaisse-telechargements/releases/download/portail-v1/Portail-Partenaire.apk">
+        Télécharger l’application
+      </a>
+      <p class="taille" id="taille">Fichier APK Android.</p>
+    </div>
+
+    <div class="choix__carte">
+      <div class="choix__icone">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+      </div>
+      <h2 class="choix__titre">Sur PC ou sans Android</h2>
+      <p class="choix__desc">La version web, dans n’importe quel navigateur. Aucune installation,
+        les mêmes fonctionnalités.</p>
+      <a class="bouton bouton--large" id="navigateur" style="width:100%" href="#">
+        Continuer dans le navigateur
+      </a>
+      <p class="taille">S’ouvre immédiatement dans cet onglet.</p>
+    </div>
+  </div>
+
+  <div class="encart encart--info marge-haut-2" id="sans-lien" style="display:none">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.9"/></svg>
+    <p>Ce lien ne contient pas votre accès. <a href="creer-vitrine.html">Créez d’abord votre vitrine</a>&nbsp;:
+    vos liens, dont celui du portail, s’affichent dès la création.</p>
+  </div>
+
+  <div class="encart encart--danger marge-haut-2">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5l8.5 4v6c0 4.6-3.6 8.3-8.5 9.5-4.9-1.2-8.5-4.9-8.5-9.5v-6z"/><path d="M12 8.6v4M12 15.4v.9"/></svg>
+    <p><strong>Nous ne demandons jamais de secret.</strong> Ni mot de passe, ni code PIN, ni code OTP.
+    Si quelqu’un vous les demande au nom de Montherik, c’est une fraude.</p>
+  </div>
+</main>
+
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var jeton = params.get('jeton') || params.get('lien') || '';
+  var choix = document.getElementById('choix');
+  if (!jeton) {
+    choix.style.opacity = '.35';
+    choix.style.pointerEvents = 'none';
+    document.getElementById('sans-lien').style.display = '';
+    return;
+  }
+  /* le même espace, dans le navigateur */
+  document.getElementById('navigateur').href = 'portail/partenaire.html?jeton=' + encodeURIComponent(jeton);
+
+  /* la taille réelle du fichier APK, lue sur la publication GitHub —
+     valeur de repli si la mesure est injoignable */
+  var TAILLE_REPLI = '≈ 0,4 Mo';
+  fetch('https://api.github.com/repos/kisalu-service/pharmacaisse-telechargements/releases/tags/portail-v1')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      var a = d && (d.assets || []).find(function (x) { return x.name === 'Portail-Partenaire.apk'; });
+      if (a && a.size) {
+        var ko = Math.round(a.size / 1024);
+        document.getElementById('taille').textContent =
+          'Fichier APK Android · ' + (ko >= 1024 ? (a.size / 1048576).toFixed(1).replace('.', ',') + ' Mo' : ko + ' Ko');
+      } else {
+        document.getElementById('taille').textContent = 'Fichier APK Android · ' + TAILLE_REPLI;
+      }
+    })
+    .catch(function () {
+      document.getElementById('taille').textContent = 'Fichier APK Android · ' + TAILLE_REPLI;
+    });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créer ma vitrine — Montherik Partner</title>
+<meta name="description" content="Créez votre vitrine partenaire en une page : votre code partenaire, votre lien de vitrine et votre accès au portail d’abonnements.">
+<link rel="stylesheet" href="theme.css">
+<style>
+  .etape-num { display:inline-flex; align-items:center; gap:.55rem; font-weight:600; }
+  .etape-num i { width:26px; height:26px; border-radius:50%; background:#0f172a; color:#fff;
+    display:inline-flex; align-items:center; justify-content:center; font-style:normal; font-size:.82rem; }
+  .lien-boite { border:1.5px solid rgba(15,23,42,.14); border-radius:14px; padding:14px 16px; margin-top:12px; }
+  .lien-boite--fort { border-color:#0f172a; background:#fff; }
+  .lien-titre { font-weight:700; font-size:.95rem; margin-bottom:6px; }
+  .lien-valeur { display:block; word-break:break-all; font-size:.88rem; color:#0f172a;
+    background:rgba(15,23,42,.05); border-radius:10px; padding:9px 11px; margin:6px 0; }
+  .rangee { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; align-items:center; }
+</style>
+  <meta property="og:url" content="https://spiralee1.github.io/montherik-partner/">
+</head>
+<body>
+
+<header class="entete">
+  <div class="enveloppe">
+    <a class="marque-logo" href="index.html"><img class="marque-logo__sceau" src="marque/montherik.svg" alt="" width="26" height="26"> Montherik Partner</a>
+  </div>
+</header>
+
+<main class="enveloppe etroit" style="padding-bottom:30px">
+
+  <div class="marge-haut-2" data-monter>
+    <div class="section__sur">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke-linecap="round"/></svg>
+      Devenir partenaire
+    </div>
+    <h1 class="section__titre" style="font-size:clamp(22px,5vw,32px)">Créez votre vitrine,
+      <em>obtenez tous vos liens</em></h1>
+    <div class="corps marge-haut">
+      <p>Remplissez les champs ci-dessous. Votre code partenaire se calcule depuis votre
+      numéro WhatsApp&nbsp;; dès la création, <strong>vos liens s’affichent ici</strong>&nbsp;:
+      votre vitrine et votre portail d’abonnements.</p>
+      <p class="pale">Aucun compte à créer, aucun mot de passe. Vos liens sont vos accès —
+      gardez-les, ils suivent même un changement de téléphone.</p>
+    </div>
+    <div class="rangee" style="margin:14px 0 6px">
+      <span class="etape-num"><i>1</i> Vos informations</span>
+      <span class="etape-num"><i>2</i> Votre vitrine + vos liens</span>
+      <span class="etape-num"><i>3</i> Votre portail (app ou navigateur)</span>
+    </div>
+  </div>
+
+  <!-- ═════ le formulaire : les mêmes champs que la page partenaire ═════ -->
+  <form class="carte form-carte marge-haut-2" id="form" novalidate autocomplete="off" onsubmit="return false">
+    <div class="progression" aria-hidden="true"><i class="fait"></i><i></i><i></i></div>
+    <h3 class="voix" style="font-size:20px;margin-bottom:4px;letter-spacing:-.02em">Créer ma vitrine</h3>
+    <p class="pale" style="font-size:12.6px;margin-bottom:14px">
+      Huit champs au total. Votre code partenaire se génère dès que votre numéro WhatsApp
+      est validé.
+    </p>
+
+    <div class="ligne">
+      <div class="champ">
+        <label for="marque">Nom de votre marque</label>
+        <input id="marque" name="marque" type="text" placeholder="Sarah Kabila Santé" required>
+        <div class="aide">Le nom sous lequel vous êtes connu, si le champ suivant reste vide.</div>
+        <div class="erreur cache" data-erreur="marque"></div>
+      </div>
+      <div class="champ">
+        <label for="nomAffiche">Nom affiché sur la vitrine <span class="pale">(facultatif)</span></label>
+        <input id="nomAffiche" name="nomAffiche" type="text" maxlength="60" placeholder="Sarah Kabila">
+        <div class="aide">Ce que verront vos abonnés en haut de la vitrine. Vide, c’est le nom de marque qui s’affiche.</div>
+      </div>
+      <div class="champ">
+        <label for="representant">Votre nom</label>
+        <input id="representant" name="representant" type="text" placeholder="Sarah Kabila" required>
+        <div class="erreur cache" data-erreur="representant"></div>
+      </div>
+    </div>
+
+    <div class="champ">
+      <label for="pays">Pays</label>
+      <input id="pays" name="pays" type="text" placeholder="République démocratique du Congo" required>
+      <div class="aide">Le pays complète un numéro écrit sans indicatif.</div>
+      <div class="erreur cache" data-erreur="pays"></div>
+    </div>
+
+    <div class="champ">
+      <label for="whatsapp">Numéro WhatsApp international</label>
+      <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" placeholder="0983 009 563 ou +243 983 009 563" required>
+      <div class="aide">Avec ou sans l’indicatif : si vous écrivez seulement « 0983 009 563 », le pays indiqué juste au-dessus le complète. C’est ce numéro que l’application utilisera, et c’est lui qu’encode votre code.</div>
+      <div class="erreur cache" data-erreur="whatsapp"></div>
+    </div>
+
+    <div class="sens-fleche" aria-hidden="true">votre code apparaît ici</div>
+    <div class="code-bloc cache" id="bloc-code">
+      <div class="code-etiquette">Votre code partenaire</div>
+      <div class="code-valeur" id="valeur-code">—</div>
+      <div class="rangee" style="justify-content:center">
+        <button type="button" class="bouton bouton--petit bouton--ligne" id="btn-copier-code">Copier mon code</button>
+      </div>
+      <div class="pale" id="num-code" style="margin-top:7px;font-size:12.2px"></div>
+    </div>
+
+    <h3 class="voix marge-haut-2" style="font-size:16px;margin-bottom:8px">Présentation</h3>
+    <div class="champ">
+      <label for="description">Votre biographie <span class="pale">(facultatif)</span></label>
+      <textarea id="description" name="description" maxlength="600" rows="4"></textarea>
+      <div class="aide">
+        Ce texte est déjà écrit pour vous : gardez-le, ou remplacez-le par le vôtre.
+        C’est le premier paragraphe que liront vos visiteurs.
+      </div>
+    </div>
+
+    <h3 class="voix marge-haut-2" style="font-size:16px;margin-bottom:4px">Réseaux sociaux <span class="pale" style="font-size:13px;font-weight:400">(facultatifs)</span></h3>
+    <div class="champ"><label for="rs-tiktok">TikTok</label><input id="rs-tiktok" type="text" data-reseau="tiktok" placeholder="https://tiktok.com/@…"></div>
+    <div class="champ"><label for="rs-facebook">Facebook</label><input id="rs-facebook" type="text" data-reseau="facebook" placeholder="https://facebook.com/…"></div>
+    <div class="champ"><label for="rs-instagram">Instagram</label><input id="rs-instagram" type="text" data-reseau="instagram" placeholder="https://instagram.com/…"></div>
+    <div class="champ"><label for="rs-youtube">YouTube</label><input id="rs-youtube" type="text" data-reseau="youtube" placeholder="https://youtube.com/@…"></div>
+    <div class="champ"><label for="rs-site">Site</label><input id="rs-site" type="text" data-reseau="site" placeholder="https://…"></div>
+
+    <div class="encart encart--danger marge-haut-2">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5l8.5 4v6c0 4.6-3.6 8.3-8.5 9.5-4.9-1.2-8.5-4.9-8.5-9.5v-6z"/><path d="M12 8.6v4M12 15.4v.9"/></svg>
+      <p><strong>Nous ne demandons jamais de secret.</strong> Ni mot de passe, ni code PIN,
+      ni code OTP, ni identifiant de connexion. Si quelqu’un vous les demande au nom de
+      Montherik, c’est une tentative de fraude.</p>
+    </div>
+
+    <div class="encart encart--danger marge-haut-2" id="message-erreur" style="display:none" role="alert">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16v.9"/></svg>
+      <p id="message-erreur-texte"></p>
+    </div>
+
+    <button type="submit" class="bouton bouton--plein bouton--large marge-haut-2" id="btn-creer" style="width:100%">
+      Créer ma vitrine
+    </button>
+    <p class="pale centre" style="margin:.65rem 0 0;font-size:12.2px">
+      Rien n’est prélevé, rien n’est activé automatiquement.
+    </p>
+  </form>
+
+  <!-- ═════ après création : TOUS SES LIENS, LÀ, SUR CETTE PAGE ═════ -->
+  <div class="carte carte-accent cache marge-haut-2" id="resultat" aria-live="polite">
+    <h2 class="voix" style="font-size:21px;margin:0 0 6px">Votre vitrine est en ligne.</h2>
+    <p class="corps" style="margin:0 0 4px">
+      Voici <strong>tous vos liens</strong>. Gardez-les : ils remplacent un compte et un mot de
+      passe. <strong>Sur un nouveau téléphone, rouvrez simplement votre lien portail.</strong>
+    </p>
+
+    <div class="lien-boite">
+      <div class="lien-titre">1 · Le lien de ma vitrine</div>
+      <p class="pale" style="margin:0">À partager dans la biographie de vos réseaux.</p>
+      <span class="lien-valeur" id="r-lien"></span>
+      <div class="rangee">
+        <button class="bouton bouton--petit bouton--ligne" id="r-copier-lien">Copier</button>
+        <a class="bouton bouton--petit" id="r-ouvrir" target="_blank" rel="noopener">Ouvrir ma vitrine</a>
+      </div>
+    </div>
+
+    <div class="lien-boite lien-boite--fort">
+      <div class="lien-titre">2 · Le lien vers mon portail</div>
+      <p class="pale" style="margin:0">Votre espace d’abonnements : générer les clés, vos ventes,
+        votre facture. Il propose l’application Android (avec sa taille) ou le navigateur.</p>
+      <span class="lien-valeur" id="r-portail"></span>
+      <div class="rangee">
+        <button class="bouton bouton--petit bouton--ligne" id="r-copier-portail">Copier</button>
+        <a class="bouton bouton--plein bouton--petit" id="r-espace">Ouvrir mon portail</a>
+      </div>
+    </div>
+
+    <div class="lien-boite">
+      <div class="lien-titre">3 · Mon lien privé de modification</div>
+      <p class="pale" style="margin:0">Pour corriger votre vitrine ou changer votre numéro
+        WhatsApp. <strong>Il s’affiche une seule fois</strong> : copiez-le maintenant.</p>
+      <span class="lien-valeur" id="r-prive"></span>
+      <div class="rangee">
+        <button class="bouton bouton--petit bouton--ligne" id="r-copier-prive">Copier</button>
+      </div>
+    </div>
+
+    <div class="rangee marge-haut">
+      <a class="bouton bouton--plein" id="r-whatsapp" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.3 1.3-1.8 1.3-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.6-4.1-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.3c-.1.1-.2.3 0 .5.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.2.1.4.1.5-.1l.8-.9c.2-.2.3-.2.5-.1l2 .9c.2.1.4.2.4.3.1.1.1.5 0 1z"/></svg>
+        Envoyer mes liens sur WhatsApp
+      </a>
+      <span class="pale">Envoyez-les à vous-même : retrouvés même après un changement de téléphone.</span>
+    </div>
+
+    <div class="encart encart--danger marge-haut-2">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5l8.5 4v6c0 4.6-3.6 8.3-8.5 9.5-4.9-1.2-8.5-4.9-8.5-9.5v-6z"/><path d="M12 8.6v4M12 15.4v.9"/></svg>
+      <p><strong>Nous ne demandons jamais de secret.</strong> Ni mot de passe, ni code PIN,
+      ni code OTP. Si quelqu’un vous les demande au nom de Montherik, c’est une fraude.</p>
+    </div>
+  </div>
+
+</main>
+
+<script type="module">
+let $ = (s) => document.querySelector(s);
+
+function erreurFatale(msg) {
+  const z = document.getElementById('message-erreur');
+  const tx = document.getElementById('message-erreur-texte');
+  if (z && tx) { tx.textContent = msg; z.style.display = ''; }
+}
+window.addEventListener('error', (e) =>
+  erreurFatale('Erreur de chargement : ' + (e.message || 'page incomplète.')
+    + ' — rechargez la page (tirez l’écran vers le bas), puis réessayez.'));
+
+try {
+  const { genererCode, copier, toast } = await import('./api-client.js?v=20260702');
+  const { creerVitrineComplete } = await import('./donnees-supabase.js?v=20260702');
+
+  let CODE = null;
+  let MINUTEUR = null;
+
+  function afficherErreur(cle, message) {
+    const z = document.querySelector(`[data-erreur="${cle}"]`);
+    if (!z) return;
+    z.textContent = message || '';
+    z.classList.toggle('cache', !message);
+    const champ = document.getElementById(cle);
+    if (champ) champ.setAttribute('aria-invalid', message ? 'true' : 'false');
+  }
+
+  function afficherResultat(r) {
+    /* le panneau des liens est caché par défaut : c'est ici qu'il apparaît */
+    $('#resultat').classList.remove('cache');
+    $('#r-lien').textContent = r.lien;
+    $('#r-portail').textContent = r.lienPortail;
+    $('#r-prive').textContent = r.lienModification;
+    $('#r-ouvrir').href = r.lien;
+    $('#r-espace').href = r.lienPortail;
+    $('#r-copier-lien').onclick = () => copier(r.lien, 'Lien copié.');
+    $('#r-copier-portail').onclick = () => copier(r.lienPortail, 'Lien copié.');
+    $('#r-copier-prive').onclick = () => copier(r.lienModification, 'Lien privé copié.');
+
+    const texte = 'Bonjour, voici mes liens partenaire Montherik :'
+      + `\n— Ma vitrine : ${r.lien}`
+      + `\n— Mon portail : ${r.lienPortail}`
+      + `\n— Mon code partenaire : ${r.code}`
+      + '\nJe garde ces liens précieusement.';
+    $('#r-whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(texte);
+
+    try { history.replaceState(null, '', location.pathname); } catch { /* rien */ }
+    $('#resultat').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* le code partenaire, dès que le numéro est validé */
+  $('#whatsapp').addEventListener('input', () => {
+    clearTimeout(MINUTEUR);
+    const valeur = $('#whatsapp').value.trim();
+    CODE = null;
+    $('#bloc-code').classList.add('cache');
+    afficherErreur('whatsapp', '');
+    if (valeur.replace(/\D/g, '').length < 10) return;
+    MINUTEUR = setTimeout(async () => {
+      try {
+        const r = await genererCode(valeur, $('#pays').value.trim());
+        CODE = r.code;
+        $('#valeur-code').textContent = r.code.replace(/(.{4})(?=.)/g, '$1 ');
+        $('#num-code').textContent = `Ce code encode votre numéro +${r.numero}.`;
+        $('#bloc-code').classList.remove('cache');
+        $('#btn-copier-code').onclick = () => copier(r.code, 'Code copié.');
+        afficherErreur('whatsapp', '');
+      } catch (e) {
+        CODE = null;
+        $('#bloc-code').classList.add('cache');
+        afficherErreur('whatsapp', e.corps?.message || e.message);
+      }
+    }, 900);
+  });
+
+  /* la création : vitrine + portail en un seul appel, puis tous les liens */
+  $('#form').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    document.getElementById('message-erreur').style.display = 'none';
+    document.querySelectorAll('[data-erreur]').forEach((z) => {
+      z.textContent = '';
+      z.classList.add('cache');
+    });
+
+    const donnees = {
+      marque: $('#marque').value.trim(),
+      nomAffiche: $('#nomAffiche').value.trim(),
+      description: $('#description').value.trim(),
+      representant: $('#representant').value.trim(),
+      pays: $('#pays').value.trim(),
+      whatsapp: $('#whatsapp').value.trim(),
+      reseaux: Object.fromEntries(
+        [...document.querySelectorAll('[data-reseau]')].map((i) => [i.dataset.reseau, i.value.trim()])
+      )
+    };
+
+    const btn = $('#btn-creer');
+    btn.disabled = true;
+    btn.textContent = 'Création…';
+    try {
+      const r = await creerVitrineComplete(donnees);
+      afficherResultat(r);
+      $('#form').classList.add('cache');
+    } catch (e) {
+      const msg = e.message || 'La création a échoué.';
+      if (e.erreurs) {
+        for (const [cle, m] of Object.entries(e.erreurs)) afficherErreur(cle, m);
+        erreurFatale('Quelques champs sont à corriger : ' + Object.values(e.erreurs).join(' '));
+      } else {
+        erreurFatale(msg + (msg.indexOf('déjà une vitrine') >= 0
+          ? ' — Si cette vitrine est à vous, vos liens existent déjà : contactez Montherik sur WhatsApp avec ce numéro pour les retrouver.'
+          : ' — Réessayez ; si cela recommence, envoyez ce message à Montherik sur WhatsApp.'));
+      }
+      toast(msg);
+      btn.disabled = false;
+      btn.textContent = 'Créer ma vitrine';
+    }
+  });
+} catch (e) {
+  erreurFatale('La page n’a pas pu se charger : ' + e.message
+    + ' — rechargez (tirez l’écran vers le bas) ou videz le cache du navigateur.');
+}
+</script>
+
+</body>
+</html>
